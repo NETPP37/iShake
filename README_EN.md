@@ -32,21 +32,7 @@ The project aims to provide an affordable "last mile" EEW capability for regions
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    subgraph Phone["Phone · iShake App"]
-        ACQ["Acquisition<br/>Accelerometer · timestamps · attitude"]
-        ALG["Algorithm<br/>Gravity removal · filtering · STA/LTA · classification"]
-        UI["UI<br/>Live waveform · status · alerts"]
-        PROTO["Protocol<br/>SeedLink/MiniSEED · DataLink"]
-        ACQ --> ALG
-        ALG --> UI
-        ALG --> PROTO
-    end
-    PROTO -->|"Trigger events and waveform segments"| SRV["Server · shakeCenter<br/>Multi-node spatiotemporal clustering"]
-    SRV -->|"Alert messages"| UI
-    SRV --> PUB["Alert publishing"]
-```
+![iShake architecture](docs/architecture.en.png)
 
 ## Workflow
 

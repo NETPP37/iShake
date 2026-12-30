@@ -1,0 +1,13 @@
+flowchart TB
+    subgraph Phone["手机端 · iShake App"]
+        ACQ["采集层<br/>加速度计 · 时间戳 · 设备姿态"]
+        ALG["算法层<br/>去重力 · 滤波 · STA/LTA · 分类"]
+        UI["界面层<br/>实时波形 · 状态 · 告警"]
+        PROTO["协议层<br/>SeedLink/MiniSEED · DataLink"]
+        ACQ --> ALG
+        ALG --> UI
+        ALG --> PROTO
+    end
+    PROTO -->|"触发事件与波形片段"| SRV["服务器 · shakeCenter<br/>多节点时空聚类确认"]
+    SRV -->|"预警信息"| UI
+    SRV --> PUB["预警发布"]
