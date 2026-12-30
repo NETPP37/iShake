@@ -1,0 +1,72 @@
+# ---------------------------------------------------------------------------
+# iShake .gitignore
+#
+# Keep source code, build scripts, docs and the Gradle wrapper in Git.
+# Ignore build outputs, IDE state, local machine configuration and secrets.
+# ---------------------------------------------------------------------------
+
+# --- Android / Gradle build outputs ---
+.gradle/
+build/
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+gradle-app.setting
+.gradletasknamecache
+
+# --- IntelliJ IDEA / Android Studio ---
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# --- Other editors ---
+.vscode/
+*.code-workspace
+*.swp
+*.swo
+*~
+
+# --- Local configuration and secrets ---
+local.properties
+keystore.properties
+*.keystore
+*.jks
+*.p12
+*.pem
+.env
+.env.*
+!.env.example
+
+# --- Python (prototype / tooling) ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# --- Logs and temporary files ---
+*.log
+*.tmp
+*.temp
+*.bak
+logs/
+
+# --- OS generated ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# --- Local AI assistant state ---
+.dsh/
+.claude/
+.cursor/
